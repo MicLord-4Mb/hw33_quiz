@@ -1,12 +1,9 @@
-import './App.css'
+import { QuizPage } from './pages/QuizPage';
 
 function App() {
-
   return (
-    <>
-      <h1>My APP</h1>
-    </>
-  )
+    <QuizPage />
+  );
 }
 
-export default App
+export default App;
