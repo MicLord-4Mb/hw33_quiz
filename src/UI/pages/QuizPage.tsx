@@ -3,7 +3,8 @@ import { AnswerCard, type AnswerState } from '../components/AnswerCard.tsx';
 import { ProgressIndicator } from '../components/ProgressIndicator.tsx';
 import { StatsChip } from '../components/StatsChip.tsx';
 import { Button } from '../components/Button.tsx';
-import {run} from "../../core/quiz.ts";
+import {nextCity} from "../../core/quiz.ts";
+
 
 export const QuizPage: React.FC = () => {
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
@@ -11,6 +12,10 @@ export const QuizPage: React.FC = () => {
 
   const mockCity = "Paris";
   const mockOptions = ["London", "Paris", "Berlin", "Madrid"];
+
+  const loadNextQuestion = async () => {
+    const {cityName, cityUrl, options} = await nextCity();
+  }
 
   const handleSelect = (option: string) => {
     if (isAnswered) return;
@@ -27,10 +32,6 @@ export const QuizPage: React.FC = () => {
     setSelectedAnswer(null);
     // Move to next question logic would go here
   };
-
-  const loadNextQuestion = async () => {
-    const {cityName, cityUrl} = await run();
-  }
 
   useEffect(() => {
     loadNextQuestion();

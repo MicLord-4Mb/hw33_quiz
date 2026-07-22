@@ -1,4 +1,12 @@
-export const API_KEY = import.meta.env.VITE_UNSPLASH_API_KEY;
+// export const API_KEY = import.meta.env.VITE_UNSPLASH_API_KEY;
+export const API_CONFIG = {
+  BASE_URL: 'https://api.unsplash.com',
+  API_KEY: import.meta.env.VITE_UNSPLASH_API_KEY,
+  ENDPOINTS: {
+    RANDOM: '/photos/random',
+    ID: '/photos/:id'
+  }
+}
 export const CITIES = [
   "Paris",
   "London",
