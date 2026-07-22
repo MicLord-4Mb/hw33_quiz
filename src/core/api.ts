@@ -3,14 +3,14 @@ import {API_CONFIG} from "./constants.ts";
 
 export const getCityImgUrl = async (cityName: City, width = 640, height = 480): Promise<string> => {
 
-  if (!API_CONFIG.API_KEY) {
-    throw new Error("API key Unsplash not found in .env");
-  }
-
   const query = encodeURIComponent(`${cityName} city architecture`);
   const endpoint = `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.RANDOM}?query=${query}&client_id=${API_CONFIG.API_KEY}`;
 
   try {
+    if (!API_CONFIG.API_KEY) {
+      throw new Error("API key Unsplash not found in .env");
+    }
+
     const response = await fetch(endpoint);
 
     if (!response.ok) {

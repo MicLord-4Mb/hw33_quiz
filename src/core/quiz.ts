@@ -15,7 +15,7 @@ const getWrongOptions = (correctCity: City, count: number): City[] => {
   const options = new Set<City>();
   while (options.size < count) {
     const randomCity = getRandomCity(getRandomIdx)
-    if (randomCity === correctCity) {
+    if (randomCity !== correctCity) {
       options.add(randomCity);
     }
   }
