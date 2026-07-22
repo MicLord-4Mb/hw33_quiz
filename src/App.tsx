@@ -1,4 +1,4 @@
-import { QuizPage } from './pages/QuizPage';
+import { QuizPage } from './UI/pages/QuizPage';
 
 function App() {
   return (

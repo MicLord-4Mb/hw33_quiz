@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
-import { AnswerCard, type AnswerState } from '../components/AnswerCard';
-import { ProgressIndicator } from '../components/ProgressIndicator';
-import { StatsChip } from '../components/StatsChip';
-import { Button } from '../components/Button';
+import React, {useEffect, useState} from 'react';
+import { AnswerCard, type AnswerState } from '../components/AnswerCard.tsx';
+import { ProgressIndicator } from '../components/ProgressIndicator.tsx';
+import { StatsChip } from '../components/StatsChip.tsx';
+import { Button } from '../components/Button.tsx';
+import {run} from "../../core/quiz.ts";
 
 export const QuizPage: React.FC = () => {
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
@@ -26,6 +27,14 @@ export const QuizPage: React.FC = () => {
     setSelectedAnswer(null);
     // Move to next question logic would go here
   };
+
+  const loadNextQuestion = async () => {
+    const {cityName, cityUrl} = await run();
+  }
+
+  useEffect(() => {
+    loadNextQuestion();
+  }, []);
 
   return (
     <div className="min-h-screen bg-background p-4 md:p-lg max-w-[1200px] mx-auto">
