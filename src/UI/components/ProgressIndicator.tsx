@@ -6,13 +6,13 @@ interface ProgressIndicatorProps {
 }
 
 export const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({ current, total }) => {
-  const percentage = Math.round((current / total) * 100);
+  const percentage = current > 0 ? Math.round((current / total) * 100) : 0;
 
   return (
     <div className="w-full flex items-center gap-sm">
       <div className="flex-1 bg-surface-container-high h-2 rounded-full overflow-hidden">
-        <div 
-          className="bg-primary h-full transition-all duration-300 ease-out" 
+        <div
+          className="bg-primary h-full transition-all duration-300 ease-out"
           style={{ width: `${percentage}%` }}
         />
       </div>
