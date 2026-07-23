@@ -58,11 +58,11 @@ export const QuizPage: React.FC = () => {
   const handleNext = () => {
     setIsAnswered(false);
     setSelectedAnswer(null);
-    loadNextQuestion();
+    void loadNextQuestion();
   };
 
   useEffect(() => {
-    loadNextQuestion();
+    void loadNextQuestion();
   }, []);
 
   const currentOptions = question?.options || [];
