@@ -4,9 +4,13 @@ import { ProgressIndicator } from '../components/ProgressIndicator.tsx';
 import { StatsChip } from '../components/StatsChip.tsx';
 import { Button } from '../components/Button.tsx';
 import { nextCity } from "../../core/quiz.ts";
+import type {QuestionData} from "../../core/types.ts";
 
 
 export const QuizPage: React.FC = () => {
+  const [question, setQuestion] = useState<QuestionData | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [isAnswered, setIsAnswered] = useState(false);
 
@@ -14,11 +18,19 @@ export const QuizPage: React.FC = () => {
   const mockOptions = ["London", "Paris", "Berlin", "Madrid"];
 
   const loadNextQuestion = async () => {
-    const { cityName, cityUrl, options } = await nextCity();
-  }
+    setIsLoading(true);
+    try {
+      const data = await nextCity();
+      setQuestion(data);
+    } catch (error) {
+      console.error("Failed to fetch the next city data:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const handleSelect = (option: string) => {
-    if (isAnswered) return;
+    if (isAnswered || isLoading) return;
     setSelectedAnswer(option);
   };
 
@@ -36,6 +48,8 @@ export const QuizPage: React.FC = () => {
   useEffect(() => {
     loadNextQuestion();
   }, []);
+
+  const currentOptions = question?.options || [];
 
   return (
     <div className="min-h-screen bg-background p-4 md:p-lg max-w-[1200px] mx-auto">
@@ -57,14 +71,28 @@ export const QuizPage: React.FC = () => {
       <main className="grid grid-cols-1 md:grid-cols-2 gap-lg">
         {/* Left Column: Image Area */}
         <div className="w-full bg-surface-container-highest rounded-xl border border-outline-variant shadow-card flex flex-col items-center justify-center overflow-hidden min-h-[300px] md:min-h-[500px]">
-          {/* Mock image placeholder */}
-          <div className="text-center p-md text-on-surface-variant">
-            <svg className="w-16 h-16 mx-auto mb-4 text-primary opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 22V12h6v10" />
-            </svg>
-            <p className="text-body-lg font-medium">Famous Landmark Image Here</p>
-          </div>
+          {/* Image block */}
+          {isLoading ? (
+            // Loading spinner
+            <div className="flex flex-col items-center animate-pulse">
+              <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4"></div>
+              <p className="text-body-lg font-medium text-on-surface-variant">Loading next location...</p>
+            </div>
+          ) : question?.cityUrl ? (
+            // Image render
+            <img
+              src={question.cityUrl}
+              alt="Famous landmark"
+              className="w-full h-full object-cover transition-opacity duration-300"
+              loading="lazy"
+            />
+          ) : (
+            // Fallback
+            <div className="text-center p-md text-error">
+              <p className="text-body-lg font-medium">Image unavailable</p>
+            </div>
+          )}
+
         </div>
 
         {/* Right Column: Question & Answers */}
@@ -77,11 +105,11 @@ export const QuizPage: React.FC = () => {
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-md mb-lg">
-            {mockOptions.map((option) => {
+            {currentOptions.map((option) => {
               let state: AnswerState = 'default';
 
-              if (isAnswered) {
-                if (option === mockCity) state = 'correct';
+              if (isAnswered && question) {
+                if (option === question.cityName) state = 'correct';
                 else if (option === selectedAnswer) state = 'incorrect';
                 else state = 'default';
               } else if (selectedAnswer === option) {
@@ -94,7 +122,7 @@ export const QuizPage: React.FC = () => {
                   text={option}
                   state={state}
                   onClick={() => handleSelect(option)}
-                  disabled={isAnswered}
+                  disabled={isAnswered || isLoading}
                 />
               );
             })}
@@ -104,7 +132,7 @@ export const QuizPage: React.FC = () => {
             {!isAnswered ? (
               <Button
                 onClick={handleSubmit}
-                disabled={!selectedAnswer}
+                disabled={!selectedAnswer || isLoading}
                 className="w-full sm:w-auto"
               >
                 Submit Answer
@@ -112,6 +140,7 @@ export const QuizPage: React.FC = () => {
             ) : (
               <Button
                 onClick={handleNext}
+                disabled={isLoading}
                 className="w-full sm:w-auto"
               >
                 Next Question
