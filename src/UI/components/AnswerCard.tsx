@@ -9,16 +9,16 @@ interface AnswerCardProps {
   disabled?: boolean;
 }
 
-export const AnswerCard: React.FC<AnswerCardProps> = ({ 
-  text, 
-  state = 'default', 
+export const AnswerCard: React.FC<AnswerCardProps> = ({
+  text,
+  state = 'default',
   onClick,
   disabled = false
 }) => {
   const baseStyles = "w-full text-left p-md rounded-lg border transition-all duration-200 text-body-lg font-medium shadow-card flex justify-between items-center";
-  
+
   let stateStyles = "";
-  
+
   switch (state) {
     case 'correct':
       stateStyles = "border-success bg-success-light text-on-surface shadow-card-pressed";
@@ -27,6 +27,8 @@ export const AnswerCard: React.FC<AnswerCardProps> = ({
       stateStyles = "border-danger bg-danger-light text-on-surface shadow-card-pressed";
       break;
     case 'hover':
+      stateStyles = "border-2 border-primary bg-surface-container-low text-primary shadow-card-active ring-2 ring-primary/20";
+      break;
     case 'default':
     default:
       stateStyles = "bg-white border-outline-variant text-on-surface hover:bg-surface-container-low hover:border-primary hover:shadow-card-active";
@@ -34,7 +36,7 @@ export const AnswerCard: React.FC<AnswerCardProps> = ({
   }
 
   return (
-    <button 
+    <button
       className={`${baseStyles} ${stateStyles} ${disabled ? 'opacity-70 cursor-not-allowed hover:bg-white hover:border-outline-variant hover:shadow-card' : ''}`}
       onClick={onClick}
       disabled={disabled}

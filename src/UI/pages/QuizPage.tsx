@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { AnswerCard, type AnswerState } from '../components/AnswerCard.tsx';
-import { ProgressIndicator } from '../components/ProgressIndicator.tsx';
+// import { ProgressIndicator } from '../components/ProgressIndicator.tsx';
 import { StatsChip } from '../components/StatsChip.tsx';
 import { Button } from '../components/Button.tsx';
 import { nextCity } from "../../core/quiz.ts";
-import type {QuestionData} from "../../core/types.ts";
+import type { QuestionData } from "../../core/types.ts";
+import { useQuizTimer } from '../../hooks/useQuizTimer.ts';
 
 
 export const QuizPage: React.FC = () => {
@@ -14,8 +15,18 @@ export const QuizPage: React.FC = () => {
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [isAnswered, setIsAnswered] = useState(false);
 
-  const mockCity = "Paris";
-  const mockOptions = ["London", "Paris", "Berlin", "Madrid"];
+  const { formattedTime, startTimer, stopTimer } = useQuizTimer();
+
+  useEffect(() => {
+    if (!isLoading && question && !isAnswered) {
+      startTimer();
+    } else {
+      stopTimer();
+    }
+  }, [isLoading, question, isAnswered, startTimer, stopTimer]);
+
+  // const mockCity = "Paris";
+  // const mockOptions = ["London", "Paris", "Berlin", "Madrid"];
 
   const loadNextQuestion = async () => {
     setIsLoading(true);
@@ -59,14 +70,14 @@ export const QuizPage: React.FC = () => {
         <div className="flex gap-sm">
           <StatsChip label="Score" value="1200" />
           <StatsChip label="Streak" value="3 🔥" />
-          <StatsChip label="Time" value="00:15" />
+          <StatsChip label="Time" value={formattedTime} />
         </div>
       </header>
 
-      {/* Progress */}
-      <div className="mb-lg">
-        <ProgressIndicator current={4} total={10} />
-      </div>
+      {/*/!* Progress *!/*/}
+      {/*<div className="mb-lg">*/}
+      {/*  <ProgressIndicator current={4} total={10} />*/}
+      {/*</div>*/}
 
       <main className="grid grid-cols-1 md:grid-cols-2 gap-lg">
         {/* Left Column: Image Area */}
