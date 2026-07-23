@@ -1,9 +1,9 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnswerCard, type AnswerState } from '../components/AnswerCard.tsx';
 import { ProgressIndicator } from '../components/ProgressIndicator.tsx';
 import { StatsChip } from '../components/StatsChip.tsx';
 import { Button } from '../components/Button.tsx';
-import {nextCity} from "../../core/quiz.ts";
+import { nextCity } from "../../core/quiz.ts";
 
 
 export const QuizPage: React.FC = () => {
@@ -14,7 +14,7 @@ export const QuizPage: React.FC = () => {
   const mockOptions = ["London", "Paris", "Berlin", "Madrid"];
 
   const loadNextQuestion = async () => {
-    const {cityName, cityUrl, options} = await nextCity();
+    const { cityName, cityUrl, options } = await nextCity();
   }
 
   const handleSelect = (option: string) => {
@@ -30,7 +30,7 @@ export const QuizPage: React.FC = () => {
   const handleNext = () => {
     setIsAnswered(false);
     setSelectedAnswer(null);
-    // Move to next question logic would go here
+    loadNextQuestion();
   };
 
   useEffect(() => {
@@ -60,8 +60,8 @@ export const QuizPage: React.FC = () => {
           {/* Mock image placeholder */}
           <div className="text-center p-md text-on-surface-variant">
             <svg className="w-16 h-16 mx-auto mb-4 text-primary opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
-               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 22V12h6v10" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 22V12h6v10" />
             </svg>
             <p className="text-body-lg font-medium">Famous Landmark Image Here</p>
           </div>
@@ -79,7 +79,7 @@ export const QuizPage: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-md mb-lg">
             {mockOptions.map((option) => {
               let state: AnswerState = 'default';
-              
+
               if (isAnswered) {
                 if (option === mockCity) state = 'correct';
                 else if (option === selectedAnswer) state = 'incorrect';
@@ -89,9 +89,9 @@ export const QuizPage: React.FC = () => {
               }
 
               return (
-                <AnswerCard 
-                  key={option} 
-                  text={option} 
+                <AnswerCard
+                  key={option}
+                  text={option}
                   state={state}
                   onClick={() => handleSelect(option)}
                   disabled={isAnswered}
@@ -102,15 +102,15 @@ export const QuizPage: React.FC = () => {
 
           <div className="mt-auto pt-lg border-t border-outline-variant flex justify-end">
             {!isAnswered ? (
-              <Button 
-                onClick={handleSubmit} 
+              <Button
+                onClick={handleSubmit}
                 disabled={!selectedAnswer}
                 className="w-full sm:w-auto"
               >
                 Submit Answer
               </Button>
             ) : (
-              <Button 
+              <Button
                 onClick={handleNext}
                 className="w-full sm:w-auto"
               >
