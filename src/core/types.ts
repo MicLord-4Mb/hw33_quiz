@@ -30,3 +30,15 @@ export interface UseQuizTimerReturn {
   stopTimer: () => void;
   resetTimer: () => void;
 }
+
+export interface QuizStats {
+  totalAnswered: number;
+  correctAnswers: number;
+  streak: number;
+}
+
+export interface UseQuizStatsReturn {
+  stats: QuizStats;
+  recordAnswer: (isCorrect: boolean) => void;
+  resetStats: () => void;
+}

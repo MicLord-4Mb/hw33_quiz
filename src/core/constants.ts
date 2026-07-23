@@ -1,3 +1,5 @@
+import type { QuizStats } from "./types";
+
 // export const API_KEY = import.meta.env.VITE_UNSPLASH_API_KEY;
 export const API_CONFIG = {
   BASE_URL: 'https://api.unsplash.com',
@@ -7,6 +9,15 @@ export const API_CONFIG = {
     ID: '/photos/:id'
   }
 }
+
+export const QUIZ_STATS_STORAGE_KEY = 'quiz_stats_data_v1';
+
+export const DEFAULT_QUIZ_STATS: Readonly<QuizStats> = Object.freeze({
+  totalAnswered: 0,
+  correctAnswers: 0,
+  streak: 0,
+});
+
 export const CITIES = [
   "Paris",
   "London",
