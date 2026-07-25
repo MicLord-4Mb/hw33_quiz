@@ -1,10 +1,8 @@
-import React from 'react';
-
 interface HeaderProps {
   score: number;
 }
 
-export const Header: React.FC<HeaderProps> = ({ score }) => {
+export const Header = ({ score }: HeaderProps) => {
   return (
     <header className="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-lg h-16 bg-surface shadow-sm border-b border-outline-variant/20">
       <div className="flex items-center gap-base">

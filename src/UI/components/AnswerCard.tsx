@@ -1,6 +1,5 @@
 import React from 'react';
-
-export type AnswerState = 'default' | 'hover' | 'correct' | 'incorrect';
+import type { AnswerState } from '../../core/types';
 
 interface AnswerCardProps {
   text: string;

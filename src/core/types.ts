@@ -3,8 +3,9 @@ import { CITIES } from "./constants.ts";
 export type ArrayIndex = number & { readonly __brand: unique symbol };
 export type City = typeof CITIES[number];
 export type RandomIndexGenerator = (max: number) => ArrayIndex;
+export type AnswerState = 'default' | 'hover' | 'correct' | 'incorrect';
 
-export interface ApiUnsplashUrls {
+export type ApiUnsplashUrls = {
   raw: string;
   full: string;
   regular: string;
@@ -13,12 +14,30 @@ export interface ApiUnsplashUrls {
 }
 
 export interface ApiUnsplashResponse {
+  description: string;
   urls: ApiUnsplashUrls;
+  location: {
+    country: string;
+  }
+  user: {
+    name: string;
+  }
+  links: {
+    html: string;
+  }
+}
+
+export interface CityImageData {
+  authorName: string;
+  urls: ApiUnsplashUrls;
+  country: string;
+  description: string;
+  photoUrl: string;
 }
 
 export interface QuestionData {
   cityName: City;
-  cityUrl: string;
+  cityImg: CityImageData;
   options: City[];
 }
 

@@ -1,10 +1,16 @@
-import type {ApiUnsplashResponse, City} from "./types.ts";
-import {API_CONFIG} from "./constants.ts";
+import type { ApiUnsplashResponse, City, CityImageData } from "./types.ts";
+import { API_CONFIG } from "./constants.ts";
 
-export const getCityImgUrl = async (cityName: City, width = 640, height = 480): Promise<string> => {
+export const getCityImg = async (cityName: City, width = 640, height = 480): Promise<CityImageData> => {
 
   const query = encodeURIComponent(`${cityName} city architecture`);
-  const endpoint = `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.RANDOM}?query=${query}&client_id=${API_CONFIG.API_KEY}`;
+  const params = new URLSearchParams({
+    query: query,
+    orientation: "landscape",
+    content_filter: "high",
+    client_id: API_CONFIG.API_KEY,
+  });
+  const endpoint = `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.RANDOM}?${params.toString()}`;
 
   try {
     if (!API_CONFIG.API_KEY) {
@@ -19,8 +25,15 @@ export const getCityImgUrl = async (cityName: City, width = 640, height = 480): 
 
     const data = (await response.json()) as ApiUnsplashResponse;
 
-    const rawUrl = data.urls.raw;
-    return `${rawUrl}&w=${width}&h=${height}&fit=crop&q=80`;
+    //const rawUrl = data.urls.small;
+    //return `${rawUrl}&w=${width}&h=${height}&fit=crop&q=80`;
+    return {
+      authorName: data.user.name,
+      urls: data.urls,
+      country: data.location.country,
+      description: data.description,
+      photoUrl: data.urls.small
+    }
 
   } catch (error) {
     console.error("Can't get an image:", error);
@@ -33,6 +46,20 @@ export const getCityImgUrl = async (cityName: City, width = 640, height = 480): 
       </text>
     </svg>`;
 
-    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgError)}`;
+    const fallbackUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgError)}`;
+
+    return {
+      authorName: "Unknown Author",
+      urls: {
+        raw: fallbackUrl,
+        full: fallbackUrl,
+        regular: fallbackUrl,
+        small: fallbackUrl,
+        thumb: fallbackUrl,
+      },
+      country: "Unknown",
+      description: "Image Load Error",
+      photoUrl: fallbackUrl,
+    };
   }
 };
