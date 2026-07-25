@@ -1,0 +1,25 @@
+import React from 'react';
+
+interface HeaderProps {
+  score: number;
+}
+
+export const Header: React.FC<HeaderProps> = ({ score }) => {
+  return (
+    <header className="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-lg h-16 bg-surface shadow-sm border-b border-outline-variant/20">
+      <div className="flex items-center gap-base">
+        <span className="text-headline-md font-bold text-primary">City Guess</span>
+      </div>
+      <div className="flex items-center gap-md">
+        <div className="flex items-center gap-xs bg-surface-container px-sm py-xs rounded-full">
+          <span className="material-symbols-outlined text-primary text-[18px]">workspace_premium</span>
+          <span className="text-label-lg font-bold text-on-surface">Score: {score}</span>
+        </div>
+        <div className="hidden md:flex gap-base">
+          <button className="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-base rounded-full transition-colors">account_circle</button>
+          <button className="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-base rounded-full transition-colors">settings</button>
+        </div>
+      </div>
+    </header>
+  );
+};

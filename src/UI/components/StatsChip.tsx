@@ -3,19 +3,23 @@ import React from 'react';
 interface StatsChipProps {
   label: string;
   value: string | number;
-  icon?: React.ReactNode;
+  icon?: string;
+  iconColorClass?: string;
 }
 
-export const StatsChip: React.FC<StatsChipProps> = ({ label, value, icon }) => {
+export const StatsChip: React.FC<StatsChipProps> = ({ 
+  label, 
+  value, 
+  icon,
+  iconColorClass = "text-primary"
+}) => {
   return (
-    <div className="flex items-center gap-2 bg-surface-container-highest px-3 py-1.5 rounded-full border border-outline-variant shadow-sm">
-      {icon && <span className="text-primary">{icon}</span>}
-      <span className="text-label-md text-on-surface-variant uppercase tracking-wider font-bold">
-        {label}
-      </span>
-      <span className="text-body-md font-bold text-on-surface">
-        {value}
-      </span>
+    <div className="bg-surface-container-low p-md rounded-lg flex items-center gap-base">
+      {icon && <span className={`material-symbols-outlined ${iconColorClass}`}>{icon}</span>}
+      <div>
+        <p className="text-label-md text-outline">{label}</p>
+        <p className="text-body-md font-bold text-on-surface">{value}</p>
+      </div>
     </div>
   );
 };
