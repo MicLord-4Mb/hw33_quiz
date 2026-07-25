@@ -3,8 +3,7 @@ import type { ArrayIndex, City, QuestionData, RandomIndexGenerator } from "./typ
 import { getCityImg } from "./api.ts";
 
 const getRandomIdx: RandomIndexGenerator = (n) => {
-  const idx = Math.floor(Math.random() * Math.abs(n));
-  return idx as ArrayIndex;
+  return Math.floor(Math.random() * n) as ArrayIndex;
 }
 
 const getRandomCity = (randIdxGenerator: RandomIndexGenerator): City => {
@@ -12,14 +11,8 @@ const getRandomCity = (randIdxGenerator: RandomIndexGenerator): City => {
 }
 
 const getWrongOptions = (correctCity: City, count: number): City[] => {
-  const options = new Set<City>();
-  while (options.size < count) {
-    const randomCity = getRandomCity(getRandomIdx)
-    if (randomCity !== correctCity) {
-      options.add(randomCity);
-    }
-  }
-  return Array.from(options)
+  const otherCities = CITIES.filter(city => city !== correctCity);
+  return shuffleArray(otherCities).slice(0, count);
 };
 
 const shuffleArray = <T>(array: T[]): T[] => {
