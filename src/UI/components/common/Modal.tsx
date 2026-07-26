@@ -24,6 +24,7 @@ export const Modal: React.FC<ModalProps> = ({
       }
     };
 
+    // AI idea (forgot about hte keyboard)
     if (isOpen) {
       document.addEventListener('keydown', handleEscape);
       // Prevent body scrolling when modal is open
@@ -42,7 +43,7 @@ export const Modal: React.FC<ModalProps> = ({
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
       <div 
         ref={modalRef}
-        className="bg-surface rounded-xl shadow-lg border border-outline-variant/20 min-w-[730px] max-w-[95vw] overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+        className="bg-surface rounded-xl shadow-lg border border-outline-variant/20 max-w-[730px] w-full 	max-h-[90vh] overflow-y-auto overflow-x-hidden animate-in fade-in zoom-in-95 duration-200"
       >
         {title && (
           <div className="flex justify-between items-center p-base border-b border-outline-variant/20 bg-surface-container-lowest">

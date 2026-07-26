@@ -19,8 +19,7 @@ const UserContext = createContext<UserContextState | undefined>(undefined);
  * - Logout: clear current user
  * - Delete user: delete user and clear current user
  * - Update user stats: update user stats
- * - Reset user stats: reset user stats
- * - Clear stats: clear user stats
+ * - Clear user stats: reset user stats
  * 
  * Logic of identity verification:
  * - Email + name must match
@@ -98,15 +97,10 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     });
   };
 
-  const resetUserStats = () => {
+  const clearUserStats = () => {
     if (!currentUser) return;
     updateUserStats({ ...DEFAULT_QUIZ_STATS });
   };
-
-  const clearStats = () => {
-    if (!currentUser) return;
-    updateUserStats({ ...DEFAULT_QUIZ_STATS });
-  }
 
   const value: UserContextState = {
     currentUser,
@@ -115,8 +109,7 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     logout,
     deleteCurrentUser,
     updateUserStats,
-    resetUserStats,
-    clearStats
+    clearUserStats
   };
 
   return <UserContext.Provider value={value}>{children}</UserContext.Provider>;

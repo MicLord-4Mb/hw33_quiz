@@ -29,7 +29,7 @@ export const QuestionImage = ({ isLoading, img }: QuestionImageProps) => {
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               loading="lazy"
             />
-            <figcaption className="absolute bottom-0 inset-x-0 bg-black/60 backdrop-blur-md text-white/90 text-label-md px-md py-sm flex justify-between items-center z-10">
+            <figcaption className="absolute bottom-0 inset-x-0 bg-black/30 backdrop-blur-md text-white/90 text-label-md px-md py-sm flex justify-between items-center z-10">
               <span>
                 Photo by <strong className="text-white font-medium">{img.authorName}</strong>
               </span>

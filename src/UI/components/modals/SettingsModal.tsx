@@ -9,7 +9,7 @@ interface SettingsModalProps {
 }
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
-  const { deleteCurrentUser, clearStats, currentUser } = useUser();
+  const { deleteCurrentUser, clearUserStats, currentUser } = useUser();
 
   const handleDelete = () => {
     if (window.confirm('Are you sure you want to delete this user? This cannot be undone.')) {
@@ -20,7 +20,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
 
   const handleClearStats = () => {
     if (window.confirm('Are you sure you want to clear your statistics?')) {
-      clearStats();
+      clearUserStats();
       onClose();
     }
   };

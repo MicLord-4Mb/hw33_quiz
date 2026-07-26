@@ -4,7 +4,7 @@ import { useUser } from '../context/UserContext.tsx';
 import { DEFAULT_QUIZ_STATS } from '../core/constants.ts';
 
 export const useQuizStats = (): UseQuizStatsReturn => {
-  const { currentUser, updateUserStats, resetUserStats } = useUser();
+  const { currentUser, updateUserStats, clearUserStats } = useUser();
 
   const stats: QuizStats = currentUser?.gameStats || { ...DEFAULT_QUIZ_STATS };
 
@@ -21,8 +21,8 @@ export const useQuizStats = (): UseQuizStatsReturn => {
   }, [currentUser, stats, updateUserStats]);
 
   const resetStats = useCallback(() => {
-    resetUserStats();
-  }, [resetUserStats]);
+    clearUserStats();
+  }, [clearUserStats]);
 
   return {
     stats,

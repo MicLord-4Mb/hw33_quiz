@@ -43,13 +43,14 @@ export const AuthModal = ({ isOpen, onClose, onSuccess, canCancel }: AuthModalPr
     }
 
     try {
-      const existingUser = users.find((u: any) => u.email === email);
+      const existingUser = users.find((u) => u.email === email);
       const isNewUser = !existingUser;
 
       login(userName, email);
       onSuccess(isNewUser);
-    } catch (err: any) {
-      setError(err.message || 'Authorization error');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Authorization error';
+      setError(message);
     }
   };
 

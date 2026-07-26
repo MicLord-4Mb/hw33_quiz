@@ -76,6 +76,5 @@ export interface UserContextState {
   logout: () => void;
   deleteCurrentUser: () => void;
   updateUserStats: (stats: QuizStats) => void;
-  resetUserStats: () => void;
-  clearStats: () => void;
+  clearUserStats: () => void;
 }
