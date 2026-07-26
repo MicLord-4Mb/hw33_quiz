@@ -1,7 +1,7 @@
 import { AnswerCard } from './AnswerCard';
-import { Button } from './Button';
+import { Button } from '../common/Button';
 import { ResultBanner } from './ResultBanner';
-import type { AnswerState, City } from '../../core/types';
+import type { AnswerState, City } from '../../../core/types';
 
 interface QuestionPanelProps {
   options: City[];

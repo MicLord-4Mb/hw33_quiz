@@ -1,4 +1,4 @@
-import type { CityImageData } from "../../core/types";
+import type { CityImageData } from "../../../core/types";
 
 interface QuestionImageProps {
   isLoading: boolean;
@@ -6,6 +6,11 @@ interface QuestionImageProps {
 }
 
 export const QuestionImage = ({ isLoading, img }: QuestionImageProps) => {
+  const isDataUrl = img?.urls.raw.startsWith('data:');
+  const src1x = isDataUrl ? img?.urls.raw : `${img?.urls.raw}&w=800&fit=crop&q=80&fm=auto&dpr=1`;
+  const src2x = isDataUrl ? img?.urls.raw : `${img?.urls.raw}&w=800&fit=crop&q=80&fm=auto&dpr=2`;
+  const src3x = isDataUrl ? img?.urls.raw : `${img?.urls.raw}&w=800&fit=crop&q=80&fm=auto&dpr=3`;
+
   return (
     <div className="lg:col-span-7">
       <div className="relative group aspect-video lg:aspect-auto lg:h-[500px] bg-surface-container-highest rounded-xl border border-outline-variant shadow-card flex flex-col items-center justify-center overflow-hidden min-h-[300px]">
@@ -17,7 +22,9 @@ export const QuestionImage = ({ isLoading, img }: QuestionImageProps) => {
         ) : img ? (
           <>
             <img
-              src={img.urls.small}
+              src={src1x}
+              srcSet={`${src1x} 1x, ${src2x} 2x, ${src3x} 3x`}
+              sizes="(max-width: 1024px) 100vw, 800px"
               alt="City View"
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               loading="lazy"

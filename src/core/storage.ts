@@ -1,54 +1,51 @@
-import { DEFAULT_QUIZ_STATS, QUIZ_STATS_STORAGE_KEY } from './constants.ts';
-import type { QuizStats } from './types.ts';
+import type { User } from './types.ts';
 
+const USERS_STORAGE_KEY = 'quiz_game_users_v1';
+const CURRENT_USER_ID_KEY = 'quiz_game_current_user_id_v1';
 
-
-// TODO: check is it necessary and check proper validation...
-const isValidQuizStats = (data: unknown): data is QuizStats => {
-  if (typeof data !== 'object' || data === null) {
-    return false;
-  }
-
-  const candidate = data as Record<string, unknown>;
-
-  return (
-    typeof candidate.totalAnswered === 'number' &&
-    typeof candidate.correctAnswers === 'number' &&
-    typeof candidate.streak === 'number' &&
-    Number.isInteger(candidate.totalAnswered) && candidate.totalAnswered >= 0 &&
-    Number.isInteger(candidate.correctAnswers) && candidate.correctAnswers >= 0 &&
-    Number.isInteger(candidate.streak) && candidate.streak >= 0
-  );
-};
-
-export const saveQuizStats = (stats: QuizStats): void => {
+export const saveUsers = (users: User[]): void => {
   try {
-    const serialized = JSON.stringify(stats);
-    localStorage.setItem(QUIZ_STATS_STORAGE_KEY, serialized);
+    const serialized = JSON.stringify(users);
+    localStorage.setItem(USERS_STORAGE_KEY, serialized);
   } catch (error) {
-    console.warn('Failed to save quiz stats to localStorage:', error);
+    console.warn('Failed to save users to localStorage:', error);
   }
 };
 
-export const loadQuizStats = (): QuizStats => {
+export const loadUsers = (): User[] => {
   try {
-    const rawData = localStorage.getItem(QUIZ_STATS_STORAGE_KEY);
+    const rawData = localStorage.getItem(USERS_STORAGE_KEY);
     if (!rawData) {
-      return { ...DEFAULT_QUIZ_STATS };
+      return [];
     }
-
-    const parsedData: unknown = JSON.parse(rawData);
-
-    if (isValidQuizStats(parsedData)) {
+    const parsedData = JSON.parse(rawData);
+    if (Array.isArray(parsedData)) {
       return parsedData;
     }
-
-    console.warn('Corrupted or invalid quiz stats in localStorage. Reinitializing defaults.');
-    saveQuizStats({ ...DEFAULT_QUIZ_STATS });
-    return { ...DEFAULT_QUIZ_STATS };
+    return [];
   } catch (error) {
-    console.warn('Error reading quiz stats from localStorage. Reinitializing defaults:', error);
-    saveQuizStats({ ...DEFAULT_QUIZ_STATS });
-    return { ...DEFAULT_QUIZ_STATS };
+    console.warn('Error reading users from localStorage:', error);
+    return [];
+  }
+};
+
+export const saveCurrentUserId = (id: string | null): void => {
+  try {
+    if (id) {
+      localStorage.setItem(CURRENT_USER_ID_KEY, id);
+    } else {
+      localStorage.removeItem(CURRENT_USER_ID_KEY);
+    }
+  } catch (error) {
+    console.warn('Failed to save current user id to localStorage:', error);
+  }
+};
+
+export const loadCurrentUserId = (): string | null => {
+  try {
+    return localStorage.getItem(CURRENT_USER_ID_KEY);
+  } catch (error) {
+    console.warn('Error reading current user id from localStorage:', error);
+    return null;
   }
 };

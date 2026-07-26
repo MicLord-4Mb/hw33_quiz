@@ -1,28 +1,28 @@
-import { useState, useCallback } from 'react';
+import { useCallback } from 'react';
 import type { QuizStats, UseQuizStatsReturn } from '../core/types.ts';
-import { loadQuizStats, saveQuizStats } from '../core/storage.ts';
+import { useUser } from '../context/UserContext.tsx';
 import { DEFAULT_QUIZ_STATS } from '../core/constants.ts';
 
 export const useQuizStats = (): UseQuizStatsReturn => {
-  const [stats, setStats] = useState<QuizStats>(() => loadQuizStats());
+  const { currentUser, updateUserStats, resetUserStats } = useUser();
+
+  const stats: QuizStats = currentUser?.gameStats || { ...DEFAULT_QUIZ_STATS };
 
   const recordAnswer = useCallback((isCorrect: boolean) => {
-    setStats((prevStats) => {
-      const nextStats: QuizStats = {
-        totalAnswered: prevStats.totalAnswered + 1,
-        correctAnswers: isCorrect ? prevStats.correctAnswers + 1 : prevStats.correctAnswers,
-        streak: isCorrect ? prevStats.streak + 1 : 0,
-      };
-      saveQuizStats(nextStats);
-      return nextStats;
-    });
-  }, []);
+    if (!currentUser) return;
+
+    const nextStats: QuizStats = {
+      totalAnswered: stats.totalAnswered + 1,
+      correctAnswers: isCorrect ? stats.correctAnswers + 1 : stats.correctAnswers,
+      streak: isCorrect ? stats.streak + 1 : 0,
+    };
+
+    updateUserStats(nextStats);
+  }, [currentUser, stats, updateUserStats]);
 
   const resetStats = useCallback(() => {
-    const freshStats: QuizStats = { ...DEFAULT_QUIZ_STATS };
-    saveQuizStats(freshStats);
-    setStats(freshStats);
-  }, []);
+    resetUserStats();
+  }, [resetUserStats]);
 
   return {
     stats,

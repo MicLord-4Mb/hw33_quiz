@@ -61,3 +61,21 @@ export interface UseQuizStatsReturn {
   recordAnswer: (isCorrect: boolean) => void;
   resetStats: () => void;
 }
+
+export interface User {
+  id: string;
+  userName: string;
+  email: string;
+  gameStats: QuizStats;
+}
+
+export interface UserContextState {
+  currentUser: User | null;
+  users: User[];
+  login: (userName: string, email: string) => void;
+  logout: () => void;
+  deleteCurrentUser: () => void;
+  updateUserStats: (stats: QuizStats) => void;
+  resetUserStats: () => void;
+  clearStats: () => void;
+}

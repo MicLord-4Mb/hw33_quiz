@@ -1,5 +1,5 @@
 import React from 'react';
-import type { AnswerState } from '../../core/types';
+import type { AnswerState } from '../../../core/types';
 
 interface AnswerCardProps {
   text: string;

@@ -1,14 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { ProgressIndicator } from '../components/ProgressIndicator.tsx';
-import { StatsChip } from '../components/StatsChip.tsx';
-import { Header } from '../components/Header.tsx';
-import { Footer } from '../components/Footer.tsx';
+import { ProgressIndicator } from '../components/quiz/ProgressIndicator.tsx';
+import { StatsChip } from '../components/quiz/StatsChip.tsx';
+import { Header } from '../components/layout/Header.tsx';
+import { Footer } from '../components/layout/Footer.tsx';
 import { nextCity } from "../../core/quiz.ts";
 import type { City, QuestionData } from "../../core/types.ts";
-import { useQuizTimer } from '../../hooks/useQuizTimer.ts';
+import { useCallback } from 'react';
 import { useQuizStats } from '../../hooks/useQuizStats.ts';
-import { QuestionImage } from "../components/QuestionImage.tsx";
-import { QuestionPanel } from "../components/QuestionPanel.tsx";
+import { QuestionImage } from "../components/quiz/QuestionImage.tsx";
+import { QuestionPanel } from "../components/quiz/QuestionPanel.tsx";
+import { useUser } from '../../context/UserContext.tsx';
+import { AuthModal } from '../components/modals/AuthModal.tsx';
+import { WelcomeModal } from '../components/modals/WelcomeModal.tsx';
+import { SettingsModal } from '../components/modals/SettingsModal.tsx';
+import { TimerChip } from '../components/quiz/TimerChip.tsx';
 
 export const QuizPage: React.FC = () => {
   const [question, setQuestion] = useState<QuestionData | null>(null);
@@ -16,9 +21,13 @@ export const QuizPage: React.FC = () => {
 
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [isAnswered, setIsAnswered] = useState(false);
-
-  const { formattedTime, startTimer, stopTimer } = useQuizTimer();
   const { stats, recordAnswer } = useQuizStats();
+  const { currentUser } = useUser();
+
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [isWelcomeModalOpen, setIsWelcomeModalOpen] = useState(false);
+  const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
+  const [isNewUserLogin, setIsNewUserLogin] = useState(false);
 
   const loadNextQuestion = async () => {
     setIsLoading(true);
@@ -32,36 +41,41 @@ export const QuizPage: React.FC = () => {
     }
   };
 
-  const handleSelect = (option: City) => {
+  const handleSelect = useCallback((option: City) => {
     if (isAnswered || isLoading) return;
     setSelectedAnswer(option);
-  };
+  }, [isAnswered, isLoading]);
 
-  const handleSubmit = () => {
+  const handleSubmit = useCallback(() => {
     if (!selectedAnswer || !question) return;
     setIsAnswered(true);
 
     const isCorrect = selectedAnswer === question.cityName;
     recordAnswer(isCorrect);
-  };
+  }, [selectedAnswer, question, recordAnswer]);
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     setIsAnswered(false);
     setSelectedAnswer(null);
     void loadNextQuestion();
+  }, []);
+
+  const handleAuthSuccess = (isNewUser: boolean) => {
+    setIsAuthModalOpen(false);
+    setIsNewUserLogin(isNewUser);
+    setIsWelcomeModalOpen(true);
   };
 
+  useEffect(() => {
+    if (!currentUser && !isAuthModalOpen) {
+      setIsAuthModalOpen(true);
+    }
+  }, [currentUser, isAuthModalOpen]);
   useEffect(() => {
     void loadNextQuestion();
   }, []);
 
-  useEffect(() => {
-    if (!isLoading && question && !isAnswered) {
-      startTimer();
-    } else {
-      stopTimer();
-    }
-  }, [isLoading, question, isAnswered, startTimer, stopTimer]);
+  const isTimerRunning = !isLoading && !!question && !isAnswered && !!currentUser && !isAuthModalOpen && !isSettingsModalOpen && !isWelcomeModalOpen;
 
   const currentOptions = question?.options || [];
 
@@ -70,9 +84,17 @@ export const QuizPage: React.FC = () => {
     ? Math.round((stats.correctAnswers / stats.totalAnswered) * 100)
     : 0;
 
+  const handleWelcomeClose = useCallback(() => {
+    setIsWelcomeModalOpen(false);
+  }, []);
+
   return (
     <div className="min-h-screen bg-background flex flex-col text-on-background">
-      <Header score={score} />
+      <Header
+        score={score}
+        onOpenAuth={() => setIsAuthModalOpen(true)}
+        onOpenSettings={() => setIsSettingsModalOpen(true)}
+      />
 
       <main className="flex-grow pt-24 pb-12 px-margin-mobile md:px-lg max-w-max-width mx-desktop w-full">
         {/* Progress */}
@@ -99,12 +121,7 @@ export const QuizPage: React.FC = () => {
 
         {/* Stats Chips Grid */}
         <div className="mt-xl grid grid-cols-2 md:grid-cols-4 gap-md">
-          <StatsChip
-            icon="timer"
-            label="Time"
-            value={formattedTime}
-            iconColorClass="text-primary"
-          />
+          <TimerChip isRunning={isTimerRunning} userId={currentUser?.id} />
           <StatsChip
             icon="local_fire_department"
             label="Streak"
@@ -127,7 +144,26 @@ export const QuizPage: React.FC = () => {
       </main>
 
       <Footer />
+
+      {/* Modals */}
+      <AuthModal
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
+        onSuccess={handleAuthSuccess}
+        canCancel={!!currentUser}
+      />
+
+      <WelcomeModal
+        isOpen={isWelcomeModalOpen}
+        userName={currentUser?.userName || ''}
+        isNewUser={isNewUserLogin}
+        onClose={handleWelcomeClose}
+      />
+
+      <SettingsModal
+        isOpen={isSettingsModalOpen}
+        onClose={() => setIsSettingsModalOpen(false)}
+      />
     </div>
   );
 };
-
