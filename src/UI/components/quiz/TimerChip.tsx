@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { formatTime } from '../../../core/formatTime.ts';
 import { StatsChip } from './StatsChip.tsx';
 
@@ -7,7 +7,7 @@ interface TimerChipProps {
   userId?: string | null;
 }
 
-export const TimerChip: React.FC<TimerChipProps> = ({ isRunning, userId }) => {
+export const TimerChip = ({ isRunning, userId }:TimerChipProps) => {
   const [seconds, setSeconds] = useState(0);
 
   useEffect(() => {

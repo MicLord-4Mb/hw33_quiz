@@ -1,6 +1,6 @@
 import React from 'react';
 import { Modal } from '../common/Modal.tsx';
-import { useUser } from '../../../context/UserContext.tsx';
+import { useUser } from '../../../context/useUser.ts';
 import { Button } from '../common/Button.tsx';
 
 interface SettingsModalProps {

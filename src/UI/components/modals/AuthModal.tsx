@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef, type FormEvent } from 'react';
+import {useState, useEffect, useRef, type ChangeEvent, type SyntheticEvent} from 'react';
 import { Modal } from '../common/Modal.tsx';
-import { useUser } from '../../../context/UserContext.tsx';
+import { useUser } from '../../../context/useUser.ts';
 import { Button } from '../common/Button.tsx';
 
 interface AuthModalProps {
@@ -28,7 +28,11 @@ export const AuthModal = ({ isOpen, onClose, onSuccess, canCancel }: AuthModalPr
     }
   }, [isOpen]);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleToSetUserName = (event: ChangeEvent<HTMLInputElement>) => {
+    setUserName(event.target.value.trim());
+  }
+
+  const handleSubmit = (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
 
@@ -54,6 +58,10 @@ export const AuthModal = ({ isOpen, onClose, onSuccess, canCancel }: AuthModalPr
     }
   };
 
+  const handleToSetUserEmail = (e: ChangeEvent<HTMLInputElement> ) => {
+    setEmail(e.target.value.trim().toLowerCase())
+  }
+
   return (
     <Modal
       isOpen={isOpen}
@@ -75,7 +83,7 @@ export const AuthModal = ({ isOpen, onClose, onSuccess, canCancel }: AuthModalPr
             id="userName"
             type="text"
             value={userName}
-            onChange={(e) => setUserName(e.target.value)}
+            onChange={handleToSetUserName}
             className="px-md py-sm bg-surface-container rounded-md border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-on-surface"
             placeholder="e.g. Player1"
             autoComplete="nickname"
@@ -89,7 +97,7 @@ export const AuthModal = ({ isOpen, onClose, onSuccess, canCancel }: AuthModalPr
             id="email"
             type="email"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={handleToSetUserEmail}
             className="px-md py-sm bg-surface-container rounded-md border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-on-surface"
             placeholder="e.g. player@example.com"
             autoComplete="email"

@@ -1,15 +1,18 @@
-import { useCallback } from 'react';
+import {useCallback, useMemo} from 'react';
 import type { QuizStats, UseQuizStatsReturn } from '../core/types.ts';
-import { useUser } from '../context/UserContext.tsx';
+import { useUser } from '../context/useUser.ts';
 import { DEFAULT_QUIZ_STATS } from '../core/constants.ts';
 
 export const useQuizStats = (): UseQuizStatsReturn => {
   const { currentUser, updateUserStats, clearUserStats } = useUser();
 
-  const stats: QuizStats = currentUser?.gameStats || { ...DEFAULT_QUIZ_STATS };
+  const stats: QuizStats = useMemo( () => {
+    return currentUser?.gameStats || {...DEFAULT_QUIZ_STATS};
+  }, [currentUser?.gameStats]);
 
-  const recordAnswer = useCallback((isCorrect: boolean) => {
-    if (!currentUser) return;
+  const recordAnswer = useCallback(
+    (isCorrect: boolean) => {
+      if (!currentUser) return;
 
     const nextStats: QuizStats = {
       totalAnswered: stats.totalAnswered + 1,

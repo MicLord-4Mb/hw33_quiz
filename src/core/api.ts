@@ -3,7 +3,7 @@ import { API_CONFIG } from "./constants.ts";
 
 export const getCityImg = async (cityName: City, width = 640, height = 480): Promise<CityImageData> => {
 
-  const query = encodeURIComponent(`${cityName} city architecture`);
+  const query = `${cityName} city architecture`;
   const params = new URLSearchParams({
     query: query,
     orientation: "landscape",

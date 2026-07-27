@@ -1,31 +1,9 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { User, UserContextState, QuizStats } from '../core/types.ts';
 import { loadUsers, saveUsers, loadCurrentUserId, saveCurrentUserId } from '../core/storage.ts';
 import { DEFAULT_QUIZ_STATS } from '../core/constants.ts';
-
-const UserContext = createContext<UserContextState | undefined>(undefined);
-
-/*
- * Logic of User Context:
- * - Save all users in LocalStorage
- * - Save current user in LocalStorage
- * - Save game stats in LocalStorage
- * 
- * Logic of authorization:
- * - Login:
- *    - If user exists: login
- *    - If user does not exist: create user and login
- * - Logout: clear current user
- * - Delete user: delete user and clear current user
- * - Update user stats: update user stats
- * - Clear user stats: reset user stats
- * 
- * Logic of identity verification:
- * - Email + name must match
- * - If email is the same, name must be the same (True)
- * - If name is the same, email must be the same (False)
-*/
+import { UserContext } from './UserContext.ts';
 
 export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [users, setUsers] = useState<User[]>(() => loadUsers());
@@ -88,10 +66,10 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const updateUserStats = (newStats: QuizStats) => {
     if (!currentUser) return;
-    setCurrentUser(prev => prev ? { ...prev, gameStats: newStats } : null);
+    setCurrentUser(prev => (prev ? { ...prev, gameStats: newStats } : null));
 
     setUsers(prevUsers => {
-      const updated = prevUsers.map(u => u.id === currentUser.id ? { ...u, gameStats: newStats } : u);
+      const updated = prevUsers.map(u => (u.id === currentUser.id ? { ...u, gameStats: newStats } : u));
       saveUsers(updated);
       return updated;
     });
@@ -113,12 +91,4 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   return <UserContext.Provider value={value}>{children}</UserContext.Provider>;
-};
-
-export const useUser = (): UserContextState => {
-  const context = useContext(UserContext);
-  if (context === undefined) {
-    throw new Error('useUser must be used within a UserProvider');
-  }
-  return context;
 };

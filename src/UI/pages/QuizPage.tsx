@@ -9,7 +9,7 @@ import { useCallback } from 'react';
 import { useQuizStats } from '../../hooks/useQuizStats.ts';
 import { QuestionImage } from "../components/quiz/QuestionImage.tsx";
 import { QuestionPanel } from "../components/quiz/QuestionPanel.tsx";
-import { useUser } from '../../context/UserContext.tsx';
+import { useUser } from '../../context/useUser.ts';
 import { AuthModal } from '../components/modals/AuthModal.tsx';
 import { WelcomeModal } from '../components/modals/WelcomeModal.tsx';
 import { SettingsModal } from '../components/modals/SettingsModal.tsx';
@@ -18,6 +18,7 @@ import { TimerChip } from '../components/quiz/TimerChip.tsx';
 export const QuizPage: React.FC = () => {
   const [question, setQuestion] = useState<QuestionData | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const fetchIdRef = React.useRef(0);
 
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [isAnswered, setIsAnswered] = useState(false);
@@ -29,15 +30,42 @@ export const QuizPage: React.FC = () => {
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
   const [isNewUserLogin, setIsNewUserLogin] = useState(false);
 
+  const isTimerRunning = !isLoading && !!question && !isAnswered && !!currentUser && !isAuthModalOpen && !isSettingsModalOpen && !isWelcomeModalOpen;
+
+  const currentOptions = question?.options || [];
+
+  const score = stats.correctAnswers * 10;
+  const accuracy = stats.totalAnswered > 0
+    ? Math.round((stats.correctAnswers / stats.totalAnswered) * 100)
+    : 0;
+
+  useEffect(() => {
+    void loadNextQuestion();
+  }, []);
+
+  useEffect(() => {
+    if (!currentUser && !isAuthModalOpen) {
+      setIsAuthModalOpen(true);
+    }
+  }, [currentUser, isAuthModalOpen]);
+
   const loadNextQuestion = async () => {
     setIsLoading(true);
+    const fetchId = ++fetchIdRef.current;
+
     try {
       const data = await nextCity();
-      setQuestion(data);
+      if (fetchId === fetchIdRef.current) {
+        setQuestion(data);
+      }
     } catch (error) {
-      console.error("Failed to fetch the next city data:", error);
+      if (fetchId === fetchIdRef.current) {
+        console.error("Failed to fetch the next city data:", error);
+      }
     } finally {
-      setIsLoading(false);
+      if (fetchId === fetchIdRef.current) {
+        setIsLoading(false);
+      }
     }
   };
 
@@ -48,9 +76,11 @@ export const QuizPage: React.FC = () => {
 
   const handleSubmit = useCallback(() => {
     if (!selectedAnswer || !question) return;
+
     setIsAnswered(true);
 
     const isCorrect = selectedAnswer === question.cityName;
+
     recordAnswer(isCorrect);
   }, [selectedAnswer, question, recordAnswer]);
 
@@ -65,24 +95,6 @@ export const QuizPage: React.FC = () => {
     setIsNewUserLogin(isNewUser);
     setIsWelcomeModalOpen(true);
   };
-
-  useEffect(() => {
-    if (!currentUser && !isAuthModalOpen) {
-      setIsAuthModalOpen(true);
-    }
-  }, [currentUser, isAuthModalOpen]);
-  useEffect(() => {
-    void loadNextQuestion();
-  }, []);
-
-  const isTimerRunning = !isLoading && !!question && !isAnswered && !!currentUser && !isAuthModalOpen && !isSettingsModalOpen && !isWelcomeModalOpen;
-
-  const currentOptions = question?.options || [];
-
-  const score = stats.correctAnswers * 10;
-  const accuracy = stats.totalAnswered > 0
-    ? Math.round((stats.correctAnswers / stats.totalAnswered) * 100)
-    : 0;
 
   const handleWelcomeClose = useCallback(() => {
     setIsWelcomeModalOpen(false);
