@@ -1,11 +1,9 @@
-import React from 'react';
-
 interface ProgressIndicatorProps {
   current: number;
   total: number;
 }
 
-export const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({ current, total }) => {
+export const ProgressIndicator = ({ current, total }: ProgressIndicatorProps) => {
   const percentage = total > 0 ? Math.round((current / total) * 100) : 0;
 
   return (

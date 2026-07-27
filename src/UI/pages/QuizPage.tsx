@@ -1,26 +1,29 @@
-import React, { useEffect, useState } from 'react';
-import { ProgressIndicator } from '../components/quiz/ProgressIndicator.tsx';
-import { StatsChip } from '../components/quiz/StatsChip.tsx';
+import { useEffect, useState, useCallback, useRef } from 'react';
+/* Types */
+import type { City, QuestionData } from "../../core/types.ts";
+/* Core */
+import { nextCity } from "../../core/quiz.ts";
+/* UI Components */
 import { Header } from '../components/layout/Header.tsx';
 import { Footer } from '../components/layout/Footer.tsx';
-import { nextCity } from "../../core/quiz.ts";
-import type { City, QuestionData } from "../../core/types.ts";
-import { useCallback } from 'react';
-import { useQuizStats } from '../../hooks/useQuizStats.ts';
+import { ProgressIndicator } from '../components/quiz/ProgressIndicator.tsx';
+import { StatsChip } from '../components/quiz/StatsChip.tsx';
 import { QuestionImage } from "../components/quiz/QuestionImage.tsx";
 import { QuestionPanel } from "../components/quiz/QuestionPanel.tsx";
-import { useUser } from '../../context/useUser.ts';
 import { AuthModal } from '../components/modals/AuthModal.tsx';
 import { WelcomeModal } from '../components/modals/WelcomeModal.tsx';
 import { SettingsModal } from '../components/modals/SettingsModal.tsx';
 import { TimerChip } from '../components/quiz/TimerChip.tsx';
+/* Hooks*/
+import { useUser } from '../../context/useUser.ts';
+import { useQuizStats } from '../../hooks/useQuizStats.ts';
 
-export const QuizPage: React.FC = () => {
+export const QuizPage = () => {
   const [question, setQuestion] = useState<QuestionData | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
-  const fetchIdRef = React.useRef(0);
+  const fetchIdRef = useRef(0);
 
-  const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
+  const [selectedAnswer, setSelectedAnswer] = useState<City | null>(null);
   const [isAnswered, setIsAnswered] = useState(false);
   const { stats, recordAnswer } = useQuizStats();
   const { currentUser } = useUser();
@@ -31,9 +34,7 @@ export const QuizPage: React.FC = () => {
   const [isNewUserLogin, setIsNewUserLogin] = useState(false);
 
   const isTimerRunning = !isLoading && !!question && !isAnswered && !!currentUser && !isAuthModalOpen && !isSettingsModalOpen && !isWelcomeModalOpen;
-
   const currentOptions = question?.options || [];
-
   const score = stats.correctAnswers * 10;
   const accuracy = stats.totalAnswered > 0
     ? Math.round((stats.correctAnswers / stats.totalAnswered) * 100)

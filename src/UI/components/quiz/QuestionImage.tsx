@@ -20,7 +20,7 @@ export const QuestionImage = ({ isLoading, img }: QuestionImageProps) => {
             <p className="text-body-lg font-medium text-on-surface-variant">Loading next location...</p>
           </div>
         ) : img ? (
-          <>
+          <figure>
             <img
               src={src1x}
               srcSet={`${src1x} 1x, ${src2x} 2x, ${src3x} 3x`}
@@ -36,7 +36,7 @@ export const QuestionImage = ({ isLoading, img }: QuestionImageProps) => {
               <a
                 href={img.photoUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="text-white/80 hover:text-white underline transition-colors"
               >
                 Unsplash
@@ -50,7 +50,7 @@ export const QuestionImage = ({ isLoading, img }: QuestionImageProps) => {
             {/*  <span className="material-symbols-outlined text-[18px]">zoom_in</span>*/}
             {/*  Zoom in*/}
             {/*</button>*/}
-          </>
+          </figure>
         ) : (
           <div className="text-center p-md text-error">
             <p className="text-body-lg font-medium">Image unavailable</p>

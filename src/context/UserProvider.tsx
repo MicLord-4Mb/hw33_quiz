@@ -5,6 +5,8 @@ import { loadUsers, saveUsers, loadCurrentUserId, saveCurrentUserId } from '../c
 import { DEFAULT_QUIZ_STATS } from '../core/constants.ts';
 import { UserContext } from './UserContext.ts';
 
+//TODO: useMemo for value and useCallback for functions
+
 export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [users, setUsers] = useState<User[]>(() => loadUsers());
   const [currentUser, setCurrentUser] = useState<User | null>(() => {

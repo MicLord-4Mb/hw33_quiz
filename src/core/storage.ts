@@ -19,6 +19,7 @@ export const loadUsers = (): User[] => {
       return [];
     }
     const parsedData = JSON.parse(rawData);
+    // TODO: validate parsedData
     if (Array.isArray(parsedData)) {
       return parsedData;
     }

@@ -14,10 +14,10 @@ export type ApiUnsplashUrls = {
 }
 
 export interface ApiUnsplashResponse {
-  description: string;
+  description?: string | null;
   urls: ApiUnsplashUrls;
-  location: {
-    country: string;
+  location?: {
+    country?: string | null;
   }
   user: {
     name: string;

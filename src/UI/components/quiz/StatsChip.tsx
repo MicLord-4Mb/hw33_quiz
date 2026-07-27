@@ -1,5 +1,3 @@
-import React from 'react';
-
 interface StatsChipProps {
   label: string;
   value: string | number;
@@ -7,12 +5,12 @@ interface StatsChipProps {
   iconColorClass?: string;
 }
 
-export const StatsChip: React.FC<StatsChipProps> = ({ 
-  label, 
-  value, 
+export const StatsChip = ({
+  label,
+  value,
   icon,
   iconColorClass = "text-primary"
-}) => {
+}: StatsChipProps) => {
   return (
     <div className="bg-surface-container-low p-md rounded-lg flex items-center gap-base">
       {icon && <span className={`material-symbols-outlined ${iconColorClass}`}>{icon}</span>}

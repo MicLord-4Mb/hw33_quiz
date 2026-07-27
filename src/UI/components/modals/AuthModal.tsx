@@ -1,4 +1,4 @@
-import {useState, useEffect, useRef, type ChangeEvent, type SyntheticEvent} from 'react';
+import { useState, useEffect, useRef, type ChangeEvent, type SyntheticEvent } from 'react';
 import { Modal } from '../common/Modal.tsx';
 import { useUser } from '../../../context/useUser.ts';
 import { Button } from '../common/Button.tsx';
@@ -29,7 +29,7 @@ export const AuthModal = ({ isOpen, onClose, onSuccess, canCancel }: AuthModalPr
   }, [isOpen]);
 
   const handleToSetUserName = (event: ChangeEvent<HTMLInputElement>) => {
-    setUserName(event.target.value.trim());
+    setUserName(event.target.value);
   }
 
   const handleSubmit = (e: SyntheticEvent<HTMLFormElement>) => {
@@ -58,8 +58,8 @@ export const AuthModal = ({ isOpen, onClose, onSuccess, canCancel }: AuthModalPr
     }
   };
 
-  const handleToSetUserEmail = (e: ChangeEvent<HTMLInputElement> ) => {
-    setEmail(e.target.value.trim().toLowerCase())
+  const handleToSetUserEmail = (e: ChangeEvent<HTMLInputElement>) => {
+    setEmail(e.target.value.toLowerCase())
   }
 
   return (

@@ -1,4 +1,3 @@
-import React from 'react';
 import type { AnswerState } from '../../../core/types';
 
 interface AnswerCardProps {
@@ -29,12 +28,13 @@ const IncorrectIcon = () => (
   </svg>
 );
 
-export const AnswerCard: React.FC<AnswerCardProps> = ({
+export const AnswerCard = ({
   text,
   state = 'default',
   onClick,
   disabled = false
-}) => {
+}: AnswerCardProps) => {
+
   const disabledStyles = disabled ? 'opacity-70 cursor-not-allowed hover:bg-white hover:border-outline-variant hover:shadow-card' : '';
 
   return (
