@@ -1,7 +1,6 @@
-import { useState, useEffect, useRef, type ChangeEvent, type SyntheticEvent } from 'react';
 import { Modal } from '../common/Modal.tsx';
-import { useUser } from '../../../context/useUser.ts';
 import { Button } from '../common/Button.tsx';
+import {useAuthForm} from "../../../hooks/useAuthForm.ts";
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -11,56 +10,15 @@ interface AuthModalProps {
 }
 
 export const AuthModal = ({ isOpen, onClose, onSuccess, canCancel }: AuthModalProps) => {
-  const { login, users } = useUser();
-  const [userName, setUserName] = useState('');
-  const [email, setEmail] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const nameInputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => {
-        nameInputRef.current?.focus();
-      }, 100);
-      setUserName('');
-      setEmail('');
-      setError(null);
-    }
-  }, [isOpen]);
-
-  const handleToSetUserName = (event: ChangeEvent<HTMLInputElement>) => {
-    setUserName(event.target.value);
-  }
-
-  const handleSubmit = (e: SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setError(null);
-
-    if (!/^[a-zA-Z0-9]+$/.test(userName)) {
-      setError('Name must contain only letters and numbers.');
-      return;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError('Please enter a valid email address.');
-      return;
-    }
-
-    try {
-      const existingUser = users.find((u) => u.email === email);
-      const isNewUser = !existingUser;
-
-      login(userName, email);
-      onSuccess(isNewUser);
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Authorization error';
-      setError(message);
-    }
-  };
-
-  const handleToSetUserEmail = (e: ChangeEvent<HTMLInputElement>) => {
-    setEmail(e.target.value.toLowerCase())
-  }
+  const {
+    userName,
+    email,
+    error,
+    nameInputRef,
+    handleToSetUserName,
+    handleToSetUserEmail,
+    handleSubmit
+  } = useAuthForm(isOpen, onSuccess);
 
   return (
     <Modal

@@ -57,6 +57,7 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const deleteCurrentUser = () => {
     if (!currentUser) return;
+
     setUsers(prevUsers => {
       const updated = prevUsers.filter(u => u.id !== currentUser.id);
       saveUsers(updated);
