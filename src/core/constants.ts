@@ -11,6 +11,8 @@ export const API_CONFIG = {
 }
 
 export const QUIZ_STATS_STORAGE_KEY = 'quiz_stats_data_v1';
+export const USERS_STORAGE_KEY = 'quiz_game_users_v1';
+export const CURRENT_USER_ID_KEY = 'quiz_game_current_user_id_v1';
 
 export const DEFAULT_QUIZ_STATS: Readonly<QuizStats> = Object.freeze({
   totalAnswered: 0,

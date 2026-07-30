@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { UserContext } from './UserContext.ts';
+import { UserContext } from '../context/UserContext.ts';
 import type { UserContextState } from '../core/types.ts';
 
 export const useUser = (): UserContextState => {
@@ -8,4 +8,4 @@ export const useUser = (): UserContextState => {
     throw new Error('useUser must be used within a UserProvider');
   }
   return context;
-};
+}

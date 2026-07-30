@@ -63,4 +63,4 @@ export const getCityImg = async (cityName: City, width = 640, height = 480): Pro
       photoUrl: fallbackUrl,
     };
   }
-};
+}

@@ -8,13 +8,13 @@ interface ModalProps {
   hideCloseButton?: boolean;
 }
 
-export const Modal: React.FC<ModalProps> = ({
+export const Modal = ({
   isOpen,
   onClose,
   children,
   title,
   hideCloseButton = false
-}) => {
+}:ModalProps) => {
   const modalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

@@ -1,7 +1,5 @@
 import type { User } from './types.ts';
-
-const USERS_STORAGE_KEY = 'quiz_game_users_v1';
-const CURRENT_USER_ID_KEY = 'quiz_game_current_user_id_v1';
+import {CURRENT_USER_ID_KEY, USERS_STORAGE_KEY} from "./constants.ts";
 
 export const saveUsers = (users: User[]): void => {
   try {

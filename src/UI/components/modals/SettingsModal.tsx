@@ -1,6 +1,5 @@
-import React from 'react';
 import { Modal } from '../common/Modal.tsx';
-import { useUser } from '../../../context/useUser.ts';
+import { useUser } from '../../../hooks/useUser.ts';
 import { Button } from '../common/Button.tsx';
 
 interface SettingsModalProps {
@@ -8,7 +7,7 @@ interface SettingsModalProps {
   onClose: () => void;
 }
 
-export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
+export const SettingsModal = ({ isOpen, onClose }:SettingsModalProps) => {
   const { deleteCurrentUser, clearUserStats, currentUser } = useUser();
 
   const handleDelete = () => {

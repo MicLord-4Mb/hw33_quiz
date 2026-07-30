@@ -1,4 +1,4 @@
-import React, { type ButtonHTMLAttributes } from 'react';
+import { type ButtonHTMLAttributes } from 'react';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary';
@@ -11,12 +11,12 @@ const VARIANTS_STYLES = {
   secondary: "bg-transparent border-2 border-primary text-primary hover:bg-surface-container-low focus:ring-primary"
 };
 
-export const Button: React.FC<ButtonProps> = ({ 
+export const Button = ({
   children, 
   variant = 'primary', 
   className = '', 
   ...props 
-}) => {
+}:ButtonProps) => {
   return (
     <button 
       className={`${BASE_STYLES} ${VARIANTS_STYLES[variant]} ${className}`}

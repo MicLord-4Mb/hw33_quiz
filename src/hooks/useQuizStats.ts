@@ -1,6 +1,6 @@
 import {useCallback, useMemo} from 'react';
 import type { QuizStats, UseQuizStatsReturn } from '../core/types.ts';
-import { useUser } from '../context/useUser.ts';
+import { useUser } from './useUser.ts';
 import { DEFAULT_QUIZ_STATS } from '../core/constants.ts';
 
 export const useQuizStats = (): UseQuizStatsReturn => {
@@ -32,4 +32,4 @@ export const useQuizStats = (): UseQuizStatsReturn => {
     recordAnswer,
     resetStats,
   };
-};
+}

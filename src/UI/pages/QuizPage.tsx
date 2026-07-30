@@ -15,7 +15,7 @@ import { WelcomeModal } from '../components/modals/WelcomeModal.tsx';
 import { SettingsModal } from '../components/modals/SettingsModal.tsx';
 import { TimerChip } from '../components/quiz/TimerChip.tsx';
 /* Hooks*/
-import { useUser } from '../../context/useUser.ts';
+import { useUser } from '../../hooks/useUser.ts';
 import { useQuizStats } from '../../hooks/useQuizStats.ts';
 
 export const QuizPage = () => {

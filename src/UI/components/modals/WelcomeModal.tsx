@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { Modal } from '../common/Modal.tsx';
 
 interface WelcomeModalProps {
@@ -8,7 +8,7 @@ interface WelcomeModalProps {
   onClose: () => void;
 }
 
-export const WelcomeModal: React.FC<WelcomeModalProps> = ({ isOpen, userName, isNewUser, onClose }) => {
+export const WelcomeModal = ({ isOpen, userName, isNewUser, onClose }:WelcomeModalProps) => {
   useEffect(() => {
     if (isOpen) {
       const timer = setTimeout(() => {

@@ -1,13 +1,17 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { User, UserContextState, QuizStats } from '../core/types.ts';
 import { loadUsers, saveUsers, loadCurrentUserId, saveCurrentUserId } from '../core/storage.ts';
 import { DEFAULT_QUIZ_STATS } from '../core/constants.ts';
 import { UserContext } from './UserContext.ts';
 
+interface UserProviderProps {
+  children: ReactNode;
+}
+
 //TODO: useMemo for value and useCallback for functions
 
-export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+export const UserProvider = ({ children }:UserProviderProps) => {
   const [users, setUsers] = useState<User[]>(() => loadUsers());
   const [currentUser, setCurrentUser] = useState<User | null>(() => {
     const currentId = loadCurrentUserId();
@@ -93,5 +97,9 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     clearUserStats
   };
 
-  return <UserContext.Provider value={value}>{children}</UserContext.Provider>;
-};
+  return (
+    <UserContext.Provider value={value}>
+      {children}
+    </UserContext.Provider>
+  );
+}

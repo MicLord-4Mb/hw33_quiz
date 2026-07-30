@@ -1,4 +1,4 @@
-import {useUser} from "../context/useUser.ts";
+import {useUser} from "./useUser.ts";
 import {type ChangeEvent, type SyntheticEvent, useEffect, useRef, useState} from "react";
 
 export const useAuthForm = (isOpen: boolean, onSuccess: (isNewUser: boolean) => void) => {
@@ -31,15 +31,12 @@ export const useAuthForm = (isOpen: boolean, onSuccess: (isNewUser: boolean) => 
     e.preventDefault();
     setError(null);
 
-    // Нормализация данных
     const normalizedUserName = userName.trim();
     const normalizedEmail = email.trim().toLowerCase();
 
-    // Обновляем стейт нормализованными данными
     setUserName(normalizedUserName);
     setEmail(normalizedEmail);
 
-    // Валидация
     if (!/^[a-zA-Z0-9]+$/.test(normalizedUserName)) {
       setError('Name must contain only letters and numbers.');
       return;
@@ -71,4 +68,4 @@ export const useAuthForm = (isOpen: boolean, onSuccess: (isNewUser: boolean) => 
     handleToSetUserEmail,
     handleSubmit
   };
-};
+}
